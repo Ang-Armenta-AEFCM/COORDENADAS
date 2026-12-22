@@ -12,10 +12,10 @@
       <div>
         <span class="eyebrow">Herramienta de georreferenciación</span>
         <h1>Automatizador de Coordenadas por CCT</h1>
-        <p>Sube tu archivo. La herramienta identifica el CCT, lo cruza con el catálogo institucional y devuelve la misma base con coordenadas.</p>
+        <p>Sube tu archivo. La herramienta identifica el CCT, lo cruza con la fuente seleccionada y devuelve la misma base con coordenadas.</p>
       </div>
       <div class="catalog-card">
-        <span>Catálogo integrado</span>
+        <span>Catálogo seleccionado</span>
         <strong id="catalogCount">Cargando…</strong>
         <small>CCT únicos con referencia</small>
       </div>
@@ -24,6 +24,13 @@
     <main class="grid">
       <section class="panel">
         <div class="step"><span>1</span><div><h2>Sube tu archivo</h2><p>Admite .xlsx, .xls, .xlsb, .csv y otros formatos compatibles con Excel.</p></div></div>
+        <label for="source"><b>Fuente de coordenadas</b></label>
+        <select id="source">
+          <option value="new">Catálogo nuevo · Centros de trabajo CDMX</option>
+          <option value="old">DPE · Base anterior</option>
+          <option value="both">DPE primero · Completar con el catálogo nuevo</option>
+        </select>
+        <p id="sourceInfo"></p>
         <label id="dropZone" class="drop">
           <input id="fileInput" type="file" accept=".xlsx,.xls,.xlsb,.csv,.ods,.fods">
           <div class="drop-icon">⇧</div>
@@ -68,6 +75,7 @@
         <div class="actions">
           <button id="downloadBtn" class="primary" type="button">Descargar archivo con coordenadas</button>
           <button id="missingBtn" class="secondary hidden" type="button">Descargar CCT no encontrados</button>
+          <button id="audit" class="secondary" type="button">Descargar revisión por CCT</button>
           <button id="resetBtn" class="secondary" type="button">Procesar otro archivo</button>
         </div>
       </section>
@@ -80,7 +88,8 @@
     </main>
   </div>
 
-  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="xlsx.js"></script>
+  <script src="data/catalogos.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
